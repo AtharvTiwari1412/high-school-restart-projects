@@ -1,0 +1,48 @@
+# grade_calculator.py
+# JNV 9th Grade | MIT Journey Day 2
+
+print("JNV GRADES CALCULATOR")
+print("=" * 45)
+
+# Subjects
+subjects = ["Math", "Science", "English", "Hindi", "Social Science","Urdu","IT"]
+marks = []
+
+# Input with validation
+for subject in subjects:
+    while True:
+        try:
+            m = int(input(f"{subject} (0-100): "))
+            if 0 <= m <= 100:
+                marks.append(m)
+                break
+            else:
+                print("  Please enter 0 to 100.")
+        except ValueError:
+            print("  Invalid input. Enter a number.")
+
+# Calculate
+total = sum(marks)
+percentage = total / 7
+
+# Grade
+if percentage >= 90:
+    grade = "A+"
+elif percentage >= 80:
+    grade = "A"
+elif percentage >= 70:
+    grade = "B"
+elif percentage >= 60:
+    grade = "C"
+elif percentage >= 50:
+    grade = "D"
+else:
+    grade = "F"
+
+# Output
+print("=" * 45)
+print(f"TOTAL     : {total}/500")
+print(f"PERCENTAGE: {percentage:.2f}%")
+print(f"GRADE     : {grade}")
+print("=" * 45)
+print("Keep pushing. MIT is watching.")
