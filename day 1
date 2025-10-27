@@ -1,0 +1,24 @@
+# MIT Journey - Day 1
+# Name: [Your Name]
+# Date: 26 Oct 2025
+# Python: 3.13.x | VS Code | Laptop
+
+import sys
+
+print("MIT JOURNEY STARTED")
+print("=" * 50)
+print(f"Running on Python {sys.version.split()[0]}")
+print("=" * 50)
+
+name = input("Enter your name: ")
+class_name = input("Your class: ")
+school = input("Your school: ")
+
+print(f"\nHello {name}!")
+print(f"You're in {class_name} at {school}")
+print("You upgraded to Python 3.13 — the *latest* version.")
+print("This is your lab. This is your proof.")
+print("Keep going. MIT is watching.")
+
+print("=" * 50)
+print("DAY 1: COMPLETE")
