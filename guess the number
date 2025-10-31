@@ -1,0 +1,40 @@
+import random
+ask = input("Want to play a game(y/n)")
+if ask=="y":                                          
+   random_integer= (random.randint(1,100))#generate random number between 1 to 100
+   ans= 0
+   tries=0
+
+   while True:                                           #input validation
+     try: 
+        ans = int(input("Guess a number between 1 to 100: "))
+        break
+     
+     except ValueError:                                   #catch non-integer inputs
+         print("Invalid input. Please enter an integer between 1 to 100.")
+         tries=1
+   while ans != random_integer:                          #check if answer is wrong
+        if ans < random_integer:
+           print("Too low")
+           del ans
+           ans= int(input("Try again: "))
+           tries+=1
+        elif ans>random_integer:
+           print("Too high")
+           del ans
+           ans= int(input("Try again: ")) 
+           tries+=1
+        else:
+          break
+   if ans== random_integer:                            #check if answer is correct
+       print("You guessed it right!")
+       print("You took " + str(tries) + " tries to guess the number " + str(random_integer))
+   
+       play_again = input("Play again? (y/n): ")      #ask to play again
+       if play_again != "y":
+           print("Thanks for playing!")
+            
+elif ask=="n":                              #if user doesn't want to play
+    print('No problem')
+else:                                       
+    print('Invalid answer') 
