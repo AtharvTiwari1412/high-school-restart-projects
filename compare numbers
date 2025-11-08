@@ -1,0 +1,19 @@
+i= int(input("Enter first number: "))
+j= int(input("Enter second number: "))
+k= int(input("Enter third number: "))
+if i>j and i>k:
+    print(str(i) + " is the greatest number") 
+elif j>i and j>k:
+    print(str(j) + " is the greatest number")
+elif k>i and k>j:
+    print(str(k) + " is the greatest number")
+elif i==j and i>k:
+    print("" + str(i) + " and " + str(j) + " are the greatest numbers")
+elif i==k and i>j:
+    print("" + str(i) + " and " + str(k) + " are the greatest numbers") 
+elif j==k and j>i:
+    print("" + str(j) + " and " + str(k) + " are the greatest numbers")
+elif i==j and i==k:
+    print("All three numbers are equal")    
+else:
+    print("Error")

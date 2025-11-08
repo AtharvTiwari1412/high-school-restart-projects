@@ -1,8 +1,4 @@
 # MIT Journey - Day 1
-# Name: [Your Name]
-# Date: 26 Oct 2025
-# Python: 3.13.x | VS Code | Laptop
-
 import sys
 
 print("MIT JOURNEY STARTED")
