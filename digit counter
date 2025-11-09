@@ -1,0 +1,2 @@
+x=int(input("enter a number"))
+print("number of digits in the given number is",len(str(abs(x))))
