@@ -1,0 +1,68 @@
+tasks = []  # Will store dictionaries like {"task": "text", "done": False}
+
+def show_menu():
+    print("\n=== TO-DO LIST ===")
+    print("1. Add task")
+    print("2. View tasks")
+    print("3. Mark task as complete")
+    print("4. Delete task")
+    print("5. Exit")
+
+def add_task():
+    task = input("Enter task: ")
+    tasks.append({"task": task, "done": False})
+    print("Task added!")
+
+def view_tasks():
+    if len(tasks) == 0:
+        print("No tasks yet!")
+    else:
+        print("\nYour tasks:")
+        for i in range(len(tasks)):
+            status = "[✓]" if tasks[i]["done"] else "[ ]"
+            print(f"{status} {i+1}. {tasks[i]['task']}")
+
+def complete_task():
+    view_tasks()
+    if len(tasks) > 0:
+        try:
+            num = int(input("Which task to complete? "))
+            if 1 <= num <= len(tasks):
+                tasks[num-1]["done"] = True
+                print("Task marked as complete!")
+            else:
+                print("Invalid task number!")
+        except ValueError:
+            print("Please enter a valid number!")
+
+def delete_task():
+    view_tasks()
+    if len(tasks) > 0:
+        try:
+            num = int(input("Which task to delete? "))
+            if 1 <= num <= len(tasks):
+                removed = tasks.pop(num-1)
+                print(f"Deleted: {removed['task']}")
+            else:
+                print("Invalid task number!")
+        except ValueError:
+            print("Please enter a valid number!")
+
+# Main loop
+while True:
+    show_menu()
+    choice = input("\nChoose option: ")
+    
+    if choice == "1":
+        add_task()
+    elif choice == "2":
+        view_tasks()
+    elif choice == "3":
+        complete_task()
+    elif choice == "4":
+        delete_task()
+    elif choice == "5":
+        print("Goodbye!")
+        break
+    else:
+        print("Invalid option!")
