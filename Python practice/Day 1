@@ -1,7 +1,7 @@
-# MIT Journey - Day 1
+
 import sys
 
-print("MIT JOURNEY STARTED")
+print("JOURNEY STARTED")
 print("=" * 50)
 print(f"Running on Python {sys.version.split()[0]}")
 print("=" * 50)
@@ -12,9 +12,8 @@ school = input("Your school: ")
 
 print(f"\nHello {name}!")
 print(f"You're in {class_name} at {school}")
-print("You upgraded to Python 3.13 — the *latest* version.")
-print("This is your lab. This is your proof.")
-print("Keep going. MIT is watching.")
+print("This is your Python lab. This is your proof.")
+print("Keep going. You're doing great!")
 
 print("=" * 50)
 print("DAY 1: COMPLETE")

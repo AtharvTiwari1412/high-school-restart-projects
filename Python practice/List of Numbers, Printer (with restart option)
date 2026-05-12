@@ -1,0 +1,23 @@
+while True:
+    x=input("Do you want to print even or odd numbers or all numbers? (even/odd/all): ")
+    n= int(input("Enter the number to which you want to print numbers: "))
+    for i in range(1,n+1):
+        if x == "even" or x == "Even" or x == "EVEN":
+            if i % 2 == 0:
+             print(i)
+        elif x == "odd" or x == "Odd" or x == "ODD":
+            if i % 2 != 0:
+             print(i)
+        else:
+             print(i)
+
+    y=input("Do you want to continue? (yes/no): ")
+    if y == "no" or y == "No" or y == "NO":
+        print("Goodbye!")
+        break
+    elif y == "yes" or y == "Yes" or y == "YES":
+        print("Let's go again!")
+        continue
+    else:
+        print("Invalid input, exiting.")
+        break

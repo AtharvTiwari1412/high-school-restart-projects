@@ -1,7 +1,5 @@
-# grade_calculator.py
-# JNV 9th Grade | MIT Journey Day 2
 
-print("JNV GRADES CALCULATOR")
+print(" GRADES CALCULATOR")
 print("=" * 45)
 
 # Subjects
@@ -45,4 +43,3 @@ print(f"TOTAL     : {total}/500")
 print(f"PERCENTAGE: {percentage:.2f}%")
 print(f"GRADE     : {grade}")
 print("=" * 45)
-print("Keep pushing. MIT is watching.")
