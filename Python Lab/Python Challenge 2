@@ -1,0 +1,13 @@
+num=set(int(input("Enter the list of numbers separated by space: ").split()))
+print("The list of numbers is: ", num)
+if num > 5:
+    greater=set(num for num in num if num > 5)
+    print("The numbers which are more than 5 =", greater)
+elif num == 5:
+    equal=set(num for num in num if num == 5)
+    print("The number which is equal to 5 =", equal)
+elif num < 5:
+    less=set(num for num in num if num <5)
+    print("The numbers which are less than 5 =", less)
+else:
+    print("The number is not valid")

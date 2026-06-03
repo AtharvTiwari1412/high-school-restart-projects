@@ -1,0 +1,46 @@
+import sys
+
+def convert():
+    print("Welcome to the Binary-Decimal Converter!")
+    a = input("What do you want to convert:(1)-binary to decimal , or (2) decimal to binary: ").strip()
+
+    if a == "1":
+        binary_str = input("Enter the Binary Code:").strip()
+        if not binary_str or any(ch not in '01' for ch in binary_str):
+            print("Invalid binary number. Please enter only 0s and 1s.")
+            return
+        try:
+            decimal_value = int(binary_str, 2)
+            print(f"Binary: {binary_str}")
+            print(f"Decimal: {decimal_value}")
+        except ValueError:
+            print("Error: Could not convert binary to decimal.")
+
+    elif a == "2":
+        decimal_str = input("Enter the Decimal Number:").strip()
+        if not decimal_str.lstrip('-').isdigit():
+            print("Invalid decimal number. Please enter a valid integer.")
+            return
+        try:
+            decimal_value = int(decimal_str)
+            # Handle negative numbers correctly
+            prefix = '-' if decimal_value < 0 else ''
+            binary_value = prefix + bin(abs(decimal_value))[2:]
+            print(f"Decimal: {decimal_value}")
+            print(f"Binary: {binary_value}")
+        except ValueError:
+            print("Error: Could not convert decimal to binary.")
+
+    else:
+        print("Invalid choice. Please enter 1 or 2.")
+if __name__ == '__main__':
+    convert()
+    print("Thank you for using the converter!")
+    f = input("Want to restart? (y/n): ")
+    if f.lower() == 'y':
+        # Restart the program
+        os_args = [sys.executable] + sys.argv
+        import os
+        os.execv(sys.executable, os_args)
+    else:
+        print("Goodbye!")

@@ -1,0 +1,46 @@
+print("Welcome to the Binary-Alphanumeric Converter!")
+i=int(input("What do you want to convert:(1)-binary to alphanumeric , or (2) alphanumeric to binary: ").strip())
+
+def binary_to_alphanumeric():
+    binary_str = input("Enter the Binary Code:").strip()
+    if not binary_str or any(ch not in '01' for ch in binary_str):
+        print("Invalid binary number. Please enter only 0s and 1s.")
+        return
+    try:
+        # Split the binary string into 8-bit chunks
+        alphanumeric_str = ''.join(
+            chr(int(binary_str[i:i+8], 2)) for i in range(0, len(binary_str), 8)
+        )
+        print(f"Binary: {binary_str}")
+        print(f"Alphanumeric: {alphanumeric_str}")
+    except ValueError:
+        print("Error: Could not convert binary to alphanumeric.")
+
+def alphanumeric_to_binary():
+    alphanumeric_str = input("Enter the Alphanumeric Code:").strip()
+    try:
+        # Convert each character to its 8-bit binary representation
+        binary_str = ''.join(format(ord(ch), '08b') for ch in alphanumeric_str)
+        print(f"Alphanumeric: {alphanumeric_str}")
+        print(f"Binary: {binary_str}")
+    except ValueError:
+        print("Error: Could not convert alphanumeric to binary.")
+        if input("Do you want to try again? (y/n): ").lower() == 'y':
+            alphanumeric_to_binary()
+        else:
+            print("Goodbye!")
+
+if i == 1:
+    binary_to_alphanumeric()
+elif i == 2:
+    alphanumeric_to_binary()
+else:
+    print("Invalid option. Please enter either 1 or 2.")
+print("Thank you for using the converter!")
+f = input("Want to restart? (y/n): ")   
+if f.lower() == 'y':
+    # Restart the program
+    import sys
+    import os
+    os_args = [sys.executable] + sys.argv
+    os.execv(sys.executable, os_args)
