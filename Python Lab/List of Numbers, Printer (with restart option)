@@ -6,16 +6,20 @@ while True:
             if i % 2 == 0:
              print(i)
         elif x.lower() == "odd":
-            if i % 2 != 0:
+             if x.lower() == "even":
+              if i % 2 == 0:
+                print(i)
+        elif x.lower() == "odd":                  
+         if i % 2 != 0:
              print(i)
         else:
              print(i)
 
     y=input("Do you want to continue? (yes/no): ")
-    if y == "no" or y == "No" or y == "NO":
+    if y.lower() == "no":
         print("Goodbye!")
         break
-    elif y == "yes" or y == "Yes" or y == "YES":
+    elif y.lower() == "yes":
         print("Let's go again!")
         continue
     else:
